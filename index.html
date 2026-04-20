@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <meta name="theme-color" content="#0a0a0a">
+    <meta name="description" content="Veloce Systems - AI automation that captures, responds, and converts every customer automatically.">
+    <title>Veloce Systems | AI Automation for Revenue Growth</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap" rel="stylesheet">
+    <!-- Tailwind -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            font-family: 'Inter', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: #fafafa;
+            overflow-x: hidden;
+        }
+
+        /* Premium easing */
+        :root {
+            --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+            --ease-in-out-expo: cubic-bezier(0.87, 0, 0.13, 1);
+            --ease-apple: cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        /* Smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        /* Glassmorphism */
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+        }
+
+        /* Animations */
+        @keyframes fadeUp {
+            0% { opacity: 0; transform: translateY(24px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-2px); }
+            20%, 40%, 60%, 80% { transform: translateX(2px); }
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        @keyframes countUp {
+            0% { opacity: 0; transform: translateY(10px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fade-up {
+            animation: fadeUp 0.8s var(--ease-out-expo) forwards;
+        }
+
+        .animate-fade-up-delay {
+            opacity: 0;
+            animation: fadeUp 0.8s var(--ease-out-expo) 0.15s forwards;
+        }
+
+        .animate-fade-up-delay-2 {
+            opacity: 0;
+            animation: fadeUp 0.8s var(--ease-out-expo) 0.3s forwards;
+        }
+
+        .animate-shake {
+            animation: shake 0.5s var(--ease-in-out-expo) infinite;
+        }
+
+        .animate-count {
+            opacity: 0;
+            animation: countUp 0.6s var(--ease-out-expo) forwards;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Card hover effects */
+        .hover-card {
+            transition: transform 0.4s var(--ease-out-expo), box-shadow 0.4s var(--ease-out-expo), border-color 0.3s;
+        }
+
+        .hover-card:hover {
+            transform: translateY(-8px) scale(1.01);
+            box-shadow: 0 32px 48px -16px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(0, 255, 0, 0.05);
+            border-color: rgba(34, 197, 94, 0.2);
+        }
+
+        /* Button interactions */
+        .btn-primary {
+            background: #0a0a0a;
+            color: white;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.35s var(--ease-out-expo);
+            box-shadow: 0 8px 20px -8px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .btn-primary:hover {
+            background: #1a1a1a;
+            transform: scale(1.02);
+            box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #0a0a0a;
+            padding: 14px 32px;
+            border-radius: 60px;
+            font-weight: 500;
+            border: 1.5px solid #e5e5e5;
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        .btn-secondary:hover {
+            border-color: #0a0a0a;
+            background: #f5f5f5;
+        }
+
+        /* Input styles */
+        .input-premium {
+            background: rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(0, 0, 0, 0.06);
+            border-radius: 20px;
+            padding: 14px 18px;
+            font-size: 1rem;
+            transition: all 0.3s var(--ease-out-expo);
+        }
+
+        .input-premium:focus {
+            outline: none;
+            border-color: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.1);
+            background: white;
+        }
+
+        /* Email hover effect */
+        .email-hover {
+            position: relative;
+            display: inline-block;
+        }
+
+        .email-hover::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1.5px;
+            background: #22c55e;
+            transition: width 0.4s var(--ease-out-expo);
+        }
+
+        .email-hover:hover::after {
+            width: 100%;
+        }
+
+        /* Flow step connecting line */
+        .flow-line {
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            width: 40px;
+            height: 2px;
+            background: linear-gradient(90deg, #d1d5db, #22c55e);
+            transform: translateY(-50%);
+            animation: flowPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes flowPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 1; }
+        }
+
+        /* Mobile sticky CTA */
+        .mobile-sticky-cta {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            right: 20px;
+            z-index: 40;
+            transform: translateY(100px);
+            transition: transform 0.4s var(--ease-out-expo);
+            box-shadow: 0 20px 40px -12px rgba(0, 0, 0, 0.2);
+        }
+
+        .mobile-sticky-cta.visible {
+            transform: translateY(0);
+        }
+
+        /* Number counters */
+        .counter-value {
+            font-feature-settings: "tnum";
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f5f5f5; }
+        ::-webkit-scrollbar-thumb { background: #d4d4d4; border-radius: 10px; }
+    </style>
+</head>
+<body class="antialiased text-gray-900">
+
+<!-- Fixed Navigation (minimal) -->
+<header class="fixed top-0 left-0 w-full z-50 glass-panel border-b border-white/20">
+    <div class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-4 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg shadow-green-200/30">
+                <i class="fas fa-bolt text-white text-sm"></i>
+            </div>
+            <span class="font-bold text-xl tracking-tight text-gray-900">Veloce<span class="text-green-600">.</span></span>
+        </a>
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-700">
+            <a href="#offer" class="hover:text-green-600 transition">What we offer</a>
+            <a href="#workflow" class="hover:text-green-600 transition">How it works</a>
+            <a href="#form" class="hover:text-green-600 transition">Get report</a>
+        </nav>
+        <a href="#form" class="hidden md:block bg-gray-900 hover:bg-gray-800 text-white px-6 py-2.5 rounded-full text-sm font-semibold transition-all duration-300 shadow-md">Free Report</a>
+    </div>
+</header>
+
+<!-- Spacer -->
+<div class="h-16 md:h-20"></div>
+
+<main>
+    <!-- ========== HERO SECTION ========== -->
+    <section class="relative max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-12 md:py-20 lg:py-24">
+        <!-- Background gradient -->
+        <div class="absolute inset-0 -z-10 overflow-hidden">
+            <div class="absolute -top-40 -right-40 w-[600px] h-[600px] bg-gradient-to-br from-green-100/30 to-transparent rounded-full blur-3xl"></div>
+            <div class="absolute -bottom-40 -left-40 w-[500px] h-[500px] bg-gradient-to-tr from-emerald-50/30 to-transparent rounded-full blur-3xl"></div>
+        </div>
+
+        <div class="text-center max-w-4xl mx-auto">
+            <!-- Badge -->
+            <div class="animate-fade-up inline-flex items-center gap-2 bg-white/60 backdrop-blur-sm px-4 py-2 rounded-full border border-gray-200/60 shadow-sm mb-6">
+                <span class="relative flex h-2 w-2">
+                  <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+                  <span class="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+                </span>
+                <span class="text-xs font-semibold uppercase tracking-wider text-gray-700">AI that prints revenue</span>
+            </div>
+
+            <h1 class="animate-fade-up-delay text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-gray-900 leading-[1.1] mb-6">
+                Stop Losing Leads.<br/>
+                <span class="bg-clip-text text-transparent bg-gradient-to-r from-green-600 to-emerald-600">Start Printing Revenue.</span>
+            </h1>
+
+            <p class="animate-fade-up-delay-2 text-lg sm:text-xl text-gray-600 max-w-2xl mx-auto leading-relaxed mb-10">
+                We build AI systems that capture, respond, and convert every customer automatically.
+            </p>
+
+            <div class="animate-fade-up-delay-2 flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#form" class="btn-primary text-lg px-10 py-4">
+                    Get Your Free Growth Report <i class="fas fa-arrow-right text-sm group-hover:translate-x-1 transition-transform"></i>
+                </a>
+                <a href="#workflow" class="btn-secondary text-lg px-10 py-4">
+                    See how it works
+                </a>
+            </div>
+
+            <!-- Trust signals -->
+            <div class="animate-fade-up-delay-2 flex flex-wrap items-center justify-center gap-6 mt-12 text-sm text-gray-500">
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> No setup fee</div>
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> 48h deployment</div>
+                <div class="flex items-center gap-2"><i class="fas fa-check-circle text-green-500"></i> 100+ businesses</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== WHAT WE OFFER ========== -->
+    <section id="offer" class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div class="text-center mb-12 reveal">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4">AI that works while you sleep</h2>
+            <p class="text-lg text-gray-600 max-w-2xl mx-auto">Capture every lead, respond instantly, and never miss a sale again.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 md:gap-6">
+            <!-- Card 1 -->
+            <div class="reveal glass-card rounded-3xl p-7 hover-card transition-all" style="transition-delay: 0.05s;">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-green-100 to-emerald-100 flex items-center justify-center mb-5 text-green-700 shadow-sm">
+                    <i class="fas fa-comment-dots text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">AI Chatbots</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">24/7 lead capture, instant replies, and appointment booking. Zero human delay.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="reveal glass-card rounded-3xl p-7 hover-card transition-all" style="transition-delay: 0.1s;">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-100 to-cyan-100 flex items-center justify-center mb-5 text-blue-700 shadow-sm">
+                    <i class="fas fa-diagram-project text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Workflow Automation</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Connect your tools, eliminate manual tasks, and let AI handle the busy work.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="reveal glass-card rounded-3xl p-7 hover-card transition-all" style="transition-delay: 0.15s;">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-purple-100 to-violet-100 flex items-center justify-center mb-5 text-purple-700 shadow-sm">
+                    <i class="fas fa-users-gear text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">CRM Optimization</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">Smart lead scoring and automated follow-ups that increase close rates.</p>
+            </div>
+            <!-- Card 4 -->
+            <div class="reveal glass-card rounded-3xl p-7 hover-card transition-all" style="transition-delay: 0.2s;">
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-amber-100 to-yellow-100 flex items-center justify-center mb-5 text-amber-700 shadow-sm">
+                    <i class="fas fa-chart-line text-2xl"></i>
+                </div>
+                <h3 class="text-xl font-bold mb-2">Lead Conversion</h3>
+                <p class="text-gray-600 text-sm leading-relaxed">AI-powered nurturing that turns cold leads into paying customers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== NUMBERS SECTION (Psychology + Counters) ========== -->
+    <section class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 md:py-20">
+        <div class="bg-white/40 backdrop-blur-sm rounded-[3rem] p-8 md:p-12 border border-white/60 shadow-xl">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12 text-center">
+                
+                <!-- Lost Money (RED with shake) -->
+                <div class="reveal">
+                    <div class="text-sm uppercase tracking-wider text-gray-500 mb-3">You're losing</div>
+                    <div class="flex items-baseline justify-center gap-1">
+                        <span class="text-4xl md:text-5xl font-bold text-red-500 counter-value" data-target="50000" data-prefix="₹" data-suffix="+">₹0</span>
+                    </div>
+                    <div class="text-2xl md:text-3xl font-bold text-red-500 mt-1 animate-shake" style="animation-delay: 1s;">Every Month</div>
+                    <p class="text-sm text-gray-500 mt-3">to slow responses & missed leads</p>
+                </div>
+                
+                <!-- Response Time (Neutral) -->
+                <div class="reveal" style="transition-delay: 0.1s;">
+                    <div class="text-sm uppercase tracking-wider text-gray-500 mb-3">Response time</div>
+                    <div class="flex items-baseline justify-center gap-2">
+                        <span class="text-4xl md:text-5xl font-bold text-gray-900 counter-value" data-target="3" data-suffix="x">0</span>
+                        <span class="text-xl text-gray-600">faster</span>
+                    </div>
+                    <p class="text-sm text-gray-500 mt-3">with AI instant replies</p>
+                </div>
+                
+                <!-- Conversions (GREEN with upward motion) -->
+                <div class="reveal" style="transition-delay: 0.2s;">
+                    <div class="text-sm uppercase tracking-wider text-gray-500 mb-3">Conversion boost</div>
+                    <div class="flex items-baseline justify-center gap-1">
+                        <span class="text-4xl md:text-5xl font-bold text-green-500 counter-value" data-target="40" data-target2="70" data-suffix="%">40</span>
+                        <span class="text-2xl text-green-500">–</span>
+                        <span class="text-4xl md:text-5xl font-bold text-green-500 counter-value-2">70</span>
+                        <span class="text-2xl text-green-500">%</span>
+                    </div>
+                    <div class="text-green-600 text-sm mt-1 flex items-center justify-center gap-1">
+                        <i class="fas fa-arrow-up animate-bounce"></i> more revenue
+                    </div>
+                    <p class="text-sm text-gray-500 mt-3">guaranteed by AI automation</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== HOW WE AUTOMATE YOUR WORKFLOW ========== -->
+    <section id="workflow" class="max-w-7xl mx-auto px-5 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div class="text-center mb-14 reveal">
+            <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-4">How we automate your workflow</h2>
+            <p class="text-lg text-gray-600">From first contact to paying customer — completely hands-free.</p>
+        </div>
+
+        <div class="relative">
+            <!-- Flow steps -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
+                <!-- Step 1 -->
+                <div class="reveal relative bg-white rounded-3xl p-7 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-500" style="transition-delay: 0.05s;">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold shadow-lg">1</div>
+                    <i class="fas fa-user-plus text-3xl text-green-600 mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Capture Leads</h4>
+                    <p class="text-gray-600 text-sm">AI chatbots engage visitors 24/7, capture details instantly.</p>
+                    <!-- Connecting line (hidden on mobile) -->
+                    <div class="hidden lg:block flow-line"></div>
+                </div>
+                
+                <!-- Step 2 -->
+                <div class="reveal relative bg-white rounded-3xl p-7 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-500" style="transition-delay: 0.15s;">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold shadow-lg">2</div>
+                    <i class="fas fa-reply-all text-3xl text-green-600 mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">AI Responds Instantly</h4>
+                    <p class="text-gray-600 text-sm">Personalized, human-like responses in under 2 seconds.</p>
+                    <div class="hidden lg:block flow-line"></div>
+                </div>
+                
+                <!-- Step 3 -->
+                <div class="reveal relative bg-white rounded-3xl p-7 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-500" style="transition-delay: 0.25s;">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold shadow-lg">3</div>
+                    <i class="fas fa-filter text-3xl text-green-600 mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Qualify & Nurture</h4>
+                    <p class="text-gray-600 text-sm">Smart scoring identifies hot leads, automated follow-ups warm the rest.</p>
+                    <div class="hidden lg:block flow-line"></div>
+                </div>
+                
+                <!-- Step 4 -->
+                <div class="reveal relative bg-white rounded-3xl p-7 border border-gray-100 shadow-sm hover:shadow-md transition-all duration-500" style="transition-delay: 0.35s;">
+                    <div class="absolute -top-4 -left-4 w-10 h-10 bg-green-500 rounded-full flex items-center justify-center text-white font-bold shadow-lg">4</div>
+                    <i class="fas fa-circle-dollar-to-slot text-3xl text-green-600 mb-4"></i>
+                    <h4 class="text-xl font-bold mb-2">Convert to Customers</h4>
+                    <p class="text-gray-600 text-sm">Seamless handoff to sales or direct booking — revenue on autopilot.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ========== CLIENT FORM SECTION ========== -->
+    <section id="form" class="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 py-16 md:py-24">
+        <div class="reveal glass-panel rounded-[3rem] p-8 md:p-12 shadow-2xl border border-white/40">
+            <div class="text-center mb-8">
+                <div class="inline-flex items-center gap-2 bg-green-100/60 backdrop-blur-sm px-4 py-2 rounded-full border border-green-200 mb-6">
+                    <i class="fas fa-gift text-green-600"></i>
+                    <span class="text-sm font-semibold text-green-800">Free for a limited time</span>
+                </div>
+                <h2 class="text-3xl md:text-4xl lg:text-5xl font-bold tracking-tight mb-3">Get Your Free AI Growth Plan</h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">See exactly where you're losing money — and how we fix it.</p>
+            </div>
+
+            <!-- Tally form embed -->
+            <div class="rounded-2xl overflow-hidden shadow-inner border border-gray-200/60">
+                <iframe 
+                    src="https://tally.so/r/D4vJVq" 
+                    width="100%" 
+                    height="600" 
+                    frameborder="0" 
+                    marginheight="0" 
+                    marginwidth="0"
+                    title="Free AI Growth Plan"
+                    class="w-full"
+                    loading="lazy"
+                    style="background: transparent;">
+                </iframe>
+            </div>
+            
+            <p class="text-xs text-gray-400 text-center mt-6">We'll never share your data. Unsubscribe anytime.</p>
+        </div>
+    </section>
+
+    <!-- ========== FINAL CTA / CONTACT ========== -->
+    <section class="max-w-4xl mx-auto px-5 sm:px-6 lg:px-8 py-16 md:py-24 text-center">
+        <div class="reveal">
+            <h2 class="text-3xl md:text-5xl font-bold tracking-tight mb-6">Ready to Stop Losing Revenue?</h2>
+            <p class="text-lg text-gray-600 mb-8 max-w-2xl mx-auto">Join hundreds of businesses using Veloce to automate and scale.</p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10">
+                <a href="#form" class="btn-primary text-lg px-12 py-4">
+                    Start Now <i class="fas fa-arrow-right"></i>
+                </a>
+                <a href="mailto:neilaisolution@gmail.com" class="text-gray-700 hover:text-green-600 transition-all duration-300 text-lg flex items-center gap-2">
+                    <i class="far fa-envelope"></i>
+                    <span class="email-hover">neilaisolution@gmail.com</span>
+                </a>
+            </div>
+            
+            <p class="text-sm text-gray-400">© 2025 Veloce Systems. All rights reserved.</p>
+        </div>
+    </section>
+</main>
+
+<!-- Mobile Sticky CTA -->
+<div class="mobile-sticky-cta md:hidden">
+    <a href="#form" class="btn-primary w-full py-4 text-center shadow-2xl">
+        Get Free Growth Report <i class="fas fa-arrow-right"></i>
+    </a>
+</div>
+
+<!-- Scripts -->
+<script>
+    (function() {
+        'use strict';
+        
+        // ========== SMOOTH SCROLL REVEAL (Intersection Observer) ==========
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+        
+        revealElements.forEach(el => revealObserver.observe(el));
+        
+        // ========== ANIMATED COUNTERS ==========
+        const counterElements = document.querySelectorAll('.counter-value');
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const el = entry.target;
+                    const target = parseInt(el.dataset.target) || 0;
+                    const target2 = parseInt(el.dataset.target2) || null;
+                    const prefix = el.dataset.prefix || '';
+                    const suffix = el.dataset.suffix || '';
+                    const isRange = el.classList.contains('counter-value-2') === false && target2;
+                    
+                    let current = 0;
+                    const duration = 1500;
+                    const step = Math.ceil(target / (duration / 16));
+                    
+                    const updateCounter = () => {
+                        current += step;
+                        if (current >= target) {
+                            el.textContent = prefix + target + suffix;
+                            if (target2) {
+                                const rangeEl = document.querySelector('.counter-value-2');
+                                if (rangeEl) {
+                                    let current2 = 0;
+                                    const step2 = Math.ceil(target2 / (duration / 16));
+                                    const updateRange = () => {
+                                        current2 += step2;
+                                        if (current2 >= target2) {
+                                            rangeEl.textContent = target2 + suffix;
+                                        } else {
+                                            rangeEl.textContent = Math.floor(current2) + suffix;
+                                            requestAnimationFrame(updateRange);
+                                        }
+                                    };
+                                    requestAnimationFrame(updateRange);
+                                }
+                            }
+                        } else {
+                            el.textContent = prefix + Math.floor(current) + suffix;
+                            requestAnimationFrame(updateCounter);
+                        }
+                    };
+                    
+                    requestAnimationFrame(updateCounter);
+                    counterObserver.unobserve(el);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        counterElements.forEach(el => counterObserver.observe(el));
+        
+        // ========== MOBILE STICKY CTA ==========
+        const stickyCta = document.querySelector('.mobile-sticky-cta');
+        if (stickyCta) {
+            const stickyObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) {
+                        stickyCta.classList.add('visible');
+                    } else {
+                        stickyCta.classList.remove('visible');
+                    }
+                });
+            }, { threshold: 0 });
+            
+            const formSection = document.querySelector('#form');
+            if (formSection) stickyObserver.observe(formSection);
+        }
+        
+        // ========== PARALLAX SMOOTH SCROLL ==========
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === "#" || href === "") return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const targetPosition = target.getBoundingClientRect().top + window.pageYOffset;
+                    const offsetPosition = targetPosition - offset;
+                    
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // ========== ADDITIONAL ANIMATIONS ==========
+        // Force reveal elements already visible
+        setTimeout(() => {
+            revealElements.forEach(el => {
+                const rect = el.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100) {
+                    el.classList.add('visible');
+                }
+            });
+        }, 200);
+        
+        // Add gentle pulse to CTA button
+        const primaryCta = document.querySelector('.btn-primary');
+        if (primaryCta) {
+            primaryCta.style.animation = 'gentlePulse 2s ease-in-out 2';
+        }
+    })();
+</script>
+
+<!-- Additional styles for animations -->
+<style>
+    .reveal {
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 0.7s cubic-bezier(0.16, 1, 0.3, 1), transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        * {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+</style>
+
+</body>
+</html>
